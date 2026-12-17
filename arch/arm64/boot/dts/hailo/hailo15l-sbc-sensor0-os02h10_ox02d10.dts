@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * DTS overlay: OmniVision OS02H10 sensor on H15L SBC (CSI0, i2c bus 0, addr 0x3c)
+ *
+ * Overrides sensor_0 (camera-sensor@1a). The clock (24 MHz sensor_clk), reset
+ * GPIO (gpio0[4]) and csi-id are unchanged from the base DTS (hailo15l-sbc.dts).
+ */
+/dts-v1/;
+/plugin/;
+
+&sensor_0 {
+	status = "okay";
+	compatible = "ovti,os02h10";
+	reg = <0x3c>;
+};
+
+&sensor_out_csi2rx {
+	data-lanes = <1 2>;
+	/* Per-lane bit rate in bit/s */
+	link-frequencies = /bits/ 64 <1008000000>;
+};
+
+&csi2rx_in_sensor {
+	data-lanes = <1 2>;
+};

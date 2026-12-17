@@ -1040,6 +1040,34 @@ config VIDEO_OV2740
 	  To compile this driver as a module, choose M here: the
 	  module will be called ov2740.
 
+config VIDEO_OS02C10
+	tristate "OmniVision OS02C10 sensor support"
+	depends on I2C && VIDEO_V4L2
+	depends on GPIOLIB && OF
+	select MEDIA_CONTROLLER
+	select VIDEO_V4L2_SUBDEV_API
+	select V4L2_FWNODE
+	help
+	  This is a Video4Linux2 sensor driver for the OmniVision
+	  OS02C10 camera.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called os02c10.
+
+config VIDEO_OS02H10_OX02D10
+	tristate "OmniVision OS02H10/OX02D10 sensor support"
+	depends on I2C && VIDEO_V4L2
+	depends on GPIOLIB && OF
+	select MEDIA_CONTROLLER
+	select VIDEO_V4L2_SUBDEV_API
+	select V4L2_FWNODE
+	help
+	  This is a Video4Linux2 sensor driver for the OmniVision
+	  OS02H10 and OX02D10 cameras.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called os02h10_ox02d10.
+
 config VIDEO_OV2775
 	tristate "OmniVision OV2775 sensor support"
 	depends on VIDEO_V4L2 && I2C
