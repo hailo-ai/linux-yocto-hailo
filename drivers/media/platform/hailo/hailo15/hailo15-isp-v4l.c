@@ -1800,7 +1800,9 @@ bool hailo15_isp_is_format_hdr(struct v4l2_subdev_format *format)
     }
 
     if (format->format.code == MEDIA_BUS_FMT_SRGGB12_2X12 || format->format.code == MEDIA_BUS_FMT_SRGGB12_3X12 ||
-		format->format.code == MEDIA_BUS_FMT_SGBRG12_2X12 || format->format.code == MEDIA_BUS_FMT_SGBRG12_3X12) {
+		format->format.code == MEDIA_BUS_FMT_SGBRG12_2X12 ||
+		format->format.code == MEDIA_BUS_FMT_SGBRG12_3X12 ||
+		format->format.code == MEDIA_BUS_FMT_SBGGR12_2X12) {
         return true;
     }
 
@@ -1816,6 +1818,7 @@ static void hailo15_isp_stitcher_stats_set_dol(struct hailo15_isp_device *isp_de
 		switch (format->format.code) {
 		case MEDIA_BUS_FMT_SRGGB12_2X12:
 		case MEDIA_BUS_FMT_SGBRG12_2X12:
+		case MEDIA_BUS_FMT_SBGGR12_2X12:
 			n = ISP_HDR_EXP_STATISTICS_2DOL;
 			mask = ISP_STITCHING_MIS_EXP_STAT_S_RDY;
 			break;
